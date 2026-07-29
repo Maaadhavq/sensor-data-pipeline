@@ -6,11 +6,12 @@ ingestion service; a scheduled transformation job aggregates them into
 hourly analytics (RDS) and archives raw batches to an S3 data lake as
 Parquet; a Next.js dashboard on Vercel charts the insights.
 
-## Live
+## Deployment
 
-- **Dashboard:** https://sensor-dashboard-tan.vercel.app
-- **API + Swagger docs:** http://13.126.146.113:8001/docs
-- **Dashboard repo:** https://github.com/Maaadhavq/sensor-dashboard
+Deployed on AWS (EC2 + RDS + S3) with a Next.js dashboard on Vercel
+([sensor-dashboard](https://github.com/Maaadhavq/sensor-dashboard)). The live
+demo instance has since been decommissioned; see
+[docs/deployment.md](docs/deployment.md) for the full, reproducible setup.
 
 ## Architecture
 
