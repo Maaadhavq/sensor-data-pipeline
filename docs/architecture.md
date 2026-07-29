@@ -1,6 +1,6 @@
 # Architecture — Sensor Data Pipeline
 
-Week 8 capstone. One page: what the pieces are, how a reading flows through
+One page: what the pieces are, how a reading flows through
 them, and why it's shaped this way.
 
 ## The picture
@@ -49,7 +49,7 @@ flowchart TD
 | Transformation job | `python -m jobs.transform`, pandas | Cron inside the API container | Reuses the container's deps + DB URL; idempotent so retries are safe |
 | Data lake | S3, Parquet, Hive-style partitions | `s3://<bucket>/raw/year=/month=/day=/hour=/` | Columnar + partitioned = queryable later by Athena/Glue without reprocessing |
 | Analytics store | `hourly_aggregates` table in RDS | Same `sensor_db` | Insights queries hit small pre-aggregated rows, never the raw table |
-| Dashboard | Next.js + recharts | Vercel | The curriculum's deployment URL; polls `/insights/*` every 10–60s |
+| Dashboard | Next.js + recharts | Vercel | The public deployment URL; polls `/insights/*` every 10–60s |
 
 ## Life of a reading
 
@@ -81,13 +81,12 @@ flowchart TD
   API is http. Browsers block that as mixed content. The Next.js rewrite
   (`/api/*` → `API_PROXY_TARGET`) proxies server-side, which also removes the
   need for CORS entirely.
-- **Same EC2 instance, different port.** The capstone API is a second Docker
+- **Same EC2 instance, different port.** This API is a second Docker
   container on :8001 next to the employee API on :8000 — no new instance,
   no new SSH/security-group surface, ~$0 marginal cost.
 - **Repository pattern everywhere.** Tests swap Postgres for in-memory SQLite
   via one dependency override; the transform job's archive destination swaps
-  local↔S3 via one `ArchiveSink` adapter — the same pattern that carried the
-  Week 6 ETL project.
+  local↔S3 via one `ArchiveSink` adapter — the same pattern that carried an earlier ETL project.
 
 ## Cost
 

@@ -3,7 +3,7 @@
 Takes the project from "repos on GitHub" to a live Vercel URL. Follow the
 steps in order; every command is copy-paste ready. Commands are labelled
 **PowerShell** (your Windows laptop) or **EC2 (Ubuntu)** (after SSH).
-Everything reuses the Week 4 footprint — total marginal cost ≈ $0.
+Everything reuses the existing AWS footprint — total marginal cost ≈ $0.
 
 Time: ~30–40 minutes.
 
@@ -11,7 +11,7 @@ Time: ~30–40 minutes.
 
 | # | Item | Where to find it |
 |---|---|---|
-| 1 | EC2 public IP | AWS console → EC2 → Instances (the Week 4 instance) |
+| 1 | EC2 public IP | AWS console → EC2 → Instances (the existing instance) |
 | 2 | RDS endpoint + master password | AWS console → RDS → Databases (same instance as employee_db) |
 | 3 | Docker Hub username + access token | hub.docker.com → Account Settings → Security |
 | 4 | EC2 SSH private key file | The same `.pem` used for the employee API deploys |
@@ -69,7 +69,7 @@ psql -h <RDS_ENDPOINT> -U postgres -c "CREATE DATABASE sensor_db;"
 name `maaadhavq-sensor-lake` (must be globally unique), region **ap-south-1**,
 keep *Block all public access* ON.
 
-**3c. Let EC2 write to it** — console → IAM → Roles → the Week 4 EC2 role →
+**3c. Let EC2 write to it** — console → IAM → Roles → the existing EC2 role →
 add this to its policy (or attach as a new inline policy):
 
 ```json
@@ -172,8 +172,8 @@ docker compose -f docker-compose.prod.yml exec -T api python -m scripts.seed_dem
 **Verify:** the four sensor cards show values, the "live · updated …" clock
 ticks every 10 s, and both charts have curves (from Step 6).
 
-> If the deployment URL is not `sensor-dashboard.vercel.app`, update it on
-> slides 6 and 11 of `docs/presentation.pptx` and in the README.
+> If the deployment URL is not `sensor-dashboard.vercel.app`, update it in
+> the README.
 
 ## Step 8 — Prove CI/CD end to end (PowerShell)
 
@@ -201,9 +201,9 @@ Deploy to EC2*. From now on, every push to `main` ships automatically.
 
 Next: walk `docs/demo-workflow.md` once, the night before presenting.
 
-## Teardown after grading
+## Teardown
 
 Remove the cron line (`crontab -e`), then on EC2:
 `docker compose -f docker-compose.prod.yml down`. Empty + delete the S3
 bucket, pause the Vercel project. The shared EC2/RDS teardown is governed
-by the Week 4 runbook.
+by your main AWS runbook.

@@ -1,6 +1,6 @@
 # Sensor Data Pipeline
 
-Week 8 capstone: an IoT sensor data pipeline with an analytics dashboard.
+An IoT sensor data pipeline with an analytics dashboard.
 Simulated temperature/humidity sensors stream readings into a FastAPI
 ingestion service; a scheduled transformation job aggregates them into
 hourly analytics (RDS) and archives raw batches to an S3 data lake as
@@ -119,4 +119,4 @@ on 8000). Required repo secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`,
 - [x] Phase 2 — sensor simulator + hourly transformation job + S3 Parquet archival
 - [x] Phase 3a — analytics endpoints (`/insights/hourly`, `/insights/summary`)
 - [x] Phase 3b — Next.js dashboard ([sensor-dashboard](https://github.com/Maaadhavq/sensor-dashboard)) on Vercel
-- [x] Phase 4 — [architecture](docs/architecture.md) · [API docs](docs/api.md) · [demo workflow](docs/demo-workflow.md) · [deployment](docs/deployment.md) · [presentation](docs/presentation.pptx)
+- [x] Phase 4 — [architecture](docs/architecture.md) · [API docs](docs/api.md) · [demo workflow](docs/demo-workflow.md) · [deployment](docs/deployment.md)

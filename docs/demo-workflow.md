@@ -1,6 +1,6 @@
 # Demo Workflow
 
-The scripted 5-minute demo that proves every curriculum feature live.
+The scripted 5-minute demo that proves every feature live.
 Do the checklist the night before; the demo itself is copy-paste.
 
 ## Pre-demo checklist (night before)
@@ -68,9 +68,9 @@ Ingestion → storage → transformation → lake → insights → UI, end to en
 | Vercel can't reach API | EC2 security group must allow :8001; check `API_PROXY_TARGET` env var |
 | Simulator silent | `docker compose ... restart simulator` |
 
-## Feature → proof map (for the grader)
+## Feature → proof map
 
-| Curriculum feature | Where it's proven |
+| Feature | Where it's proven |
 |---|---|
 | Sensor data ingestion | Step 3 (POST + validation) |
 | Real-time API | Step 4 (`/sensors/latest`) |
