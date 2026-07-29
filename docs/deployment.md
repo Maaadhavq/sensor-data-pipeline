@@ -190,9 +190,9 @@ Deploy to EC2*. From now on, every push to `main` ships automatically.
 
 ---
 
-## Done — deliverable URLs
+## Done — live URLs
 
-| Deliverable | URL |
+| What | URL |
 |---|---|
 | GitHub (pipeline) | <https://github.com/Maaadhavq/sensor-data-pipeline> |
 | GitHub (dashboard) | <https://github.com/Maaadhavq/sensor-dashboard> |

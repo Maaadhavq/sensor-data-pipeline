@@ -17,7 +17,7 @@ Do the checklist the night before; the demo itself is copy-paste.
 
 ## The demo (in order)
 
-**1. Start on the dashboard (Vercel URL) — the deliverable.**
+**1. Start on the dashboard (Vercel URL) — the live app.**
 Point out the live indicator updating every 10 seconds, the four sensor
 cards, the daily temperature/humidity cycles in the charts. Hover a chart to
 show the tooltip. *(~1 min)*
